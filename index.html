@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Basic and premium responsive signup form UI demo.">
+  <title>Signup Form UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-heading"><h1>SIGNUP FORM UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+  <section class="demo-section">
+    <h2>BASIC SIGNUP UI</h2>
+    <div class="basic-card">
+      <div class="illustration basic-illustration" aria-hidden="true">
+        <div class="plant">❧</div><div class="phone"><div class="speaker"></div><div class="avatar">●</div><i></i><i></i><i></i><b></b></div><span class="dots">⠿</span>
+      </div>
+      <form class="signup-form basic-form" data-form="basic" novalidate>
+        <h3>Create Account</h3><p class="subheading">Sign up to get started</p>
+        <label class="field"><span>♙</span><input name="name" placeholder="Full Name" autocomplete="name" required minlength="2"></label>
+        <label class="field"><span>✉</span><input name="email" type="email" placeholder="Email Address" autocomplete="email" required></label>
+        <label class="field"><span>♟</span><input name="password" type="password" placeholder="Password" autocomplete="new-password" required minlength="8"><button type="button" class="eye" aria-label="Show password">◉</button></label>
+        <label class="field"><span>♟</span><input name="confirm" type="password" placeholder="Confirm Password" autocomplete="new-password" required minlength="8"></label>
+        <button class="submit basic-submit" type="submit">Sign Up</button>
+        <p class="login-prompt">Already have an account? <a href="#login">Login</a></p>
+        <p class="form-feedback" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="demo-section premium-section">
+    <h2>PREMIUM SIGNUP UI</h2>
+    <div class="premium-card">
+      <aside class="promo">
+        <div class="dot-pattern"></div>
+        <h3>Create Your<br>Account Today!</h3>
+        <p class="promo-intro">Join thousands of users and unlock endless possibilities.</p>
+        <div class="feature"><span>ϟ</span><div><b>Fast &amp; Secure</b><small>Your data is always protected</small></div></div>
+        <div class="feature"><span>◈</span><div><b>Easy to Use</b><small>Simple steps to get started</small></div></div>
+        <div class="feature"><span>★</span><div><b>Trusted Platform</b><small>Join a community you can trust</small></div></div>
+        <div class="rocket" aria-hidden="true"><span>🚀</span><i></i><i></i><i></i></div>
+      </aside>
+      <form class="signup-form premium-form" data-form="premium" novalidate>
+        <div class="script">Let's</div><h3>Get You <span>Started</span></h3>
+        <p class="form-intro">Create your account and explore endless<br class="desktop-only"> possibilities.</p>
+        <label class="field"><span>♙</span><input name="name" placeholder="Full Name" autocomplete="name" required minlength="2"></label>
+        <label class="field"><span>✉</span><input name="email" type="email" placeholder="Email Address" autocomplete="email" required></label>
+        <label class="field"><span>♟</span><input name="password" type="password" placeholder="Password" autocomplete="new-password" required minlength="8"><button type="button" class="eye" aria-label="Show password">◉</button></label>
+        <label class="field"><span>♟</span><input name="confirm" type="password" placeholder="Confirm Password" autocomplete="new-password" required minlength="8"><button type="button" class="eye" aria-label="Show confirm password">◉</button></label>
+        <label class="terms"><input type="checkbox" name="terms" required><span>I agree to the <a href="#terms">Terms &amp; Privacy Policy</a></span></label>
+        <button class="submit premium-submit" type="submit">Create Account <span>→</span></button>
+        <div class="or"><span></span>or<span></span></div>
+        <div class="socials"><button type="button" class="social" data-provider="Google"><b class="google-g">G</b> Continue with Google</button><button type="button" class="social" data-provider="Apple"><b>●</b> Continue with Apple</button></div>
+        <p class="login-prompt">Already have an account? <a href="#login">Login</a></p>
+        <p class="form-feedback" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="code-preview">
+    <div class="code-window"><div class="bar"><i></i><i></i><i></i><span>HTML</span></div><pre><code>&lt;form class="signup-form"&gt;
+  &lt;h3&gt;Get You Started&lt;/h3&gt;
+  &lt;input type="text" placeholder="Full Name"&gt;
+  &lt;input type="email" placeholder="Email Address"&gt;
+  &lt;input type="password" placeholder="Password"&gt;
+  &lt;input type="password" placeholder="Confirm Password"&gt;
+  &lt;label&gt;&lt;input type="checkbox"&gt;
+    Terms &amp; Privacy Policy
+  &lt;/label&gt;
+  &lt;button&gt;Create Account →&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+    <div class="code-window"><div class="bar"><i></i><i></i><i></i><span>CSS</span></div><pre><code>.premium-card {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 30px #24104a20;
+}
+.promo {
+  color: white;
+  background: linear-gradient(145deg,
+    #4d20ed, #7426ed);
+}
+.premium-submit {
+  color: white;
+  background: linear-gradient(100deg,
+    #5627ed, #b72ce9);
+}</code></pre></div>
+    <div class="code-window js-code"><div class="bar"><i></i><i></i><i></i><span>JavaScript</span></div><pre><code>form.addEventListener("submit", event =&gt; {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  if (password !== confirmPassword) {
+    showError("Passwords do not match");
+    return;
+  }
+  showSuccess("Account created successfully!");
+});</code></pre></div>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body></html>
